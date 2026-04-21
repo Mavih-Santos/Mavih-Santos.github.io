@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Maria Vitória dos Santos | Portifólio</title>
+  </head>
+  <body>
+    <div class="particulas"></div>
+    <!-- menu de navegação -->
+    <nav class="navegacao">
+      <!-- ul = lista | li = item da lista -->
+      <ul class="menu">
+        <li>
+          <!-- a = link -->
+          <a href="#inicio" class="menu-link">Início</a>
+        </li>
+        <li>
+          <!-- a = link -->
+          <a href="#sobre" class="menu-link">Sobre</a>
+        </li>
+        <li>
+          <!-- a = link -->
+          <a href="#projetos" class="menu-link">Projetos</a>
+        </li>
+        <li>
+          <!-- a = link -->
+          <a href="#contato" class="menu-link">Contato</a>
+        </li>
+      </ul>
+    </nav>
+    <!-- tag main é a parte  principal do site, onde vai o conteúdo, é como se fosse uma div(caixa) -->
+    <main id="inicio" class="principal">
+      <img
+        src="./img/img-profile.png"
+        alt="Foto de perfil"
+        class="foto-perfil"
+      />
+      <h1>Maria Vitória dos Santos</h1>
+      <p class="sub-titulo-principal">Técnica em Desenvolvimento de Sistemas e graduanda em Análise e Desenvolvimento de Sistemas</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+      <h2 class="sobre-titulo">Sobre Mim</h2>
+      <div class="sobre-class">
+        <p class="sobre-paragrafo">
+          Olá! Sou graduanda em Análise e Desenvolvimento de Sistemas com sólida base técnica formada em 2025. Atualmente, foco minha carreira no Desenvolvimento Back-end, dedicando-me à construção de sistemas escaláveis e à otimização de regras de negócio. Busco constantemente o aprimoramento em arquitetura de servidores e integração de sistemas para entregar soluções robustas e eficientes que sustentem aplicações de alta performance.
+        </p>
+        <div class="logo">
+          <i class="devicon-git-plain"></i>
+          <i class="devicon-github-original"></i>
+          <i class="devicon-html5-plain colored"></i>
+          <i class="devicon-css3-plain colored"></i>
+          <i class="devicon-javascript-plain colored"></i>
+          <i class="devicon-typescript-plain colored"></i>
+          <i class="devicon-nodejs-plain-wordmark colored"></i>
+          <i class="devicon-php-plain colored"></i>
+          <i class="devicon-csharp-plain colored"></i>
+          <i class="devicon-mysql-original"></i>
+          <i class="devicon-postgresql-plain colored"></i>
+          <i class="devicon-flutter-plain colored"></i>
+          <i class="devicon-dart-plain colored"></i>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+      <h2 class="projetos-titulo">Meus Projetos</h2>
+      <div class="projetos-caixa">
+        <!-- <div class="projetos-card">
+          <img
+            src="./img/img_perfil.jpeg"
+            alt="Imagem projeto 1"
+            class="projetos-img"
+          />
+          <div class="caixa-textos-projetos">
+            <h3 class="titulo-projetos">Loja de Carros</h3>
+            <p class="descricao-projetos">loja blabla</p>
+          </div>
+        </div> -->
+
+        <div class="projetos-card">
+          <img
+            src="./img/foto-afrodite.png"
+            alt="Imagem projeto Afrodite"
+            class="projetos-img"
+          />
+          <div class="caixa-textos-projetos">
+            <h3 class="titulo-projetos">Afrodite</h3>
+            <p class="descricao-projetos">Marketplace online voltado para salões de beleza e serviços de autocuidado feminino, com o objetivo de conectar profissionais da área aos seus clientes. A plataforma permite cadastro e gerenciamento de serviços, perfis personalizados para cada tipo de usuário (cliente, profissional e administrador) e sistema de avaliações. <br>
+            O projeto foi desenvolvido com PHP, MySQL, além de HTML e CSS para estrutura e estilização das páginas, contando com controle de autenticação e lógica de permissões por tipo de usuário.</p>
+          </div>
+        </div>
+
+        <div class="projetos-card">
+          <img
+            src="./img/foto-conex.png"
+            alt="Imagem projeto CONEX"
+            class="projetos-img"
+          />
+          <div class="caixa-textos-projetos">
+            <h3 class="titulo-projetos">CONEX</h3>
+            <p class="descricao-projetos">Marketplace de serviços domésticos e condominiais, com o objetivo de conectar prestadores de serviço aos seus clientes. O aplicativo oferece dashboard de visibilidade para os profissionais, perfis com informações, imagens e avaliações de serviços anteriores, além de um sistema de ranking com base nas melhores avaliações. <br>
+            Foi desenvolvido utilizando Flutter no frontend, PHP no backend e MySQL para o banco de dados, com integração via API para comunicação entre aplicativo e servidor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="contato" class="contato">
+      <h2 class="contato-titulo">Contato</h2>
+      <div class="contato-caixa">
+        <p class="sobre-paragrafo">
+          Gostou do meu trabalho? Vamos conversar! Você pode me encontrar nos canais abaixo:
+        </p>
+        <div class="logo">
+          <a href="mailto:mavisbo.santos@gmail.com" class="menu-link">
+            <i class="devicon-google-plain"></i>
+            <p>E-mail</p>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" class="menu-link">
+            <i class="devicon-linkedin-plain"></i>
+            <p>LinkedIn</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

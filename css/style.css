@@ -1,0 +1,302 @@
+/* * = significa tudo, oiu seja, a pag toda */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html{
+    /* comportamento do scroll, selecionanfo smooth, ele fica mais suave */
+    scroll-behavior: smooth; 
+}
+/* : root -> raiz */
+:root{
+    /* quando colocamos -- na frente, ele entende uma uma variável, oq nos facilita para estilizar a page */
+    --primaria: #4f46e5;
+    --secundaria: #7c3aed;
+    --escuro: #0f172a;
+    --maisEscuro: #0a0f1c;
+    --claro: #e2e8f0;
+    --vidro: rgba(255, 255, 255, 0.1);
+}
+
+body{
+    /* chamando variavel */
+    background-color: var(--escuro);
+    color: var(--claro);
+    overflow-x: hidden; /* evita que a página "dance" para os lados no celular */
+}
+
+.particulas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background: 
+    radial-gradient(circle at 10% 20%, var(--primaria) 0%, transparent 15%),
+    radial-gradient(circle at 90% 80%, var(--secundaria) 0%, transparent 15%),
+    var(--escuro);
+}
+
+.navegacao{
+    top: 0; /*faz com que ele fique no top da pagina*/
+    position: fixed; /* ele sera fixo enquanto dermos scroll*/
+    background: rgba(15, 23, 42, 0.8);
+    width: 100%;
+    z-index: 100;/* determinando qual elemento aparece na frente ou atrás de outro, nesse caso ela aparece encima de todos os outros elementos*/
+    padding: 1.5rem;/*espacamento interno*/
+    backdrop-filter: blur(10px); /* efeito de vidro embaçado no menu */
+}
+
+.menu{
+    display: flex; /*os itens ficam um ao lado do outro*/
+    list-style: none; 
+    gap: 3rem; /*espaçamento entre os itens*/
+    justify-content: center; /*itens do menu ficam ao centro*/
+
+}
+.menu-link{
+    text-decoration: none; 
+    color: var(--claro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem;
+}
+/* colocara alguma estilização depois de todos os itens do menu-link */
+.menu-link::after{
+    content: '';
+    height: 2px;
+    width: 0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--primaria), var(--secundaria));
+    transition: width 0.5s ease;
+}
+
+.menu-link:hover::after{
+    /*hover serve somente para quando passarmos o mouse encima do elemento, neste caso menu-link*/
+    width: 100%;
+}
+
+.principal{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px; /* espaço de respiro para telas pequenas */
+}
+
+.foto-perfil{
+    width: 350px;
+    height: 350px;
+    box-shadow: 0 0 40px rgba(79, 70, 229, 0.3);
+    border-radius: 50%;
+    border:  4px solid var(--vidro);
+    animation: flutuar 5s ease-in-out infinite;
+    object-fit: cover; /* garante que a foto não fique esticada */
+}
+
+h1{
+    font-size: 3.5rem;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 20px;
+    text-align: center;
+}
+
+i{
+    font-size: 45px;
+}
+
+.logo{
+    margin-top: 2rem;
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap; /* faz os ícones quebrarem linha se não couberem no celular */
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Garante que os links de contato fiquem em coluna (ícone em cima do texto) */
+.logo a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.sub-titulo-principal{
+    font-size: 1.5rem;
+    color: var(--claro);
+    text-align: center;
+    max-width: 800px;
+}
+
+.sobre{
+    padding: 6rem 2rem;
+}
+
+.sobre-titulo{
+    font-size: 3rem;
+    color:var(--claro);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sobre-class{
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto; /*centralizar e alinhar*/
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sobre-paragrafo{
+    text-align: center;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.projetos{
+    padding: 6rem 2rem;
+}
+
+.projetos-img{
+    height: 230px;
+    width: 100%;
+    object-fit: contain; 
+}
+
+.projetos-titulo{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.projetos-caixa{
+    display: grid; /*organizar os itens como grade*/    
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*todas as colunas tenham o mesmo tam independete da quantidade*/
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projetos-card{
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border:  1px solid var(--vidro);
+    overflow: hidden; /*o intem fique grande demais, sera escondido*/
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.projetos-card:hover {
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+    transform: translateY(-10px) scale(1.03);
+}
+
+.titulo-projetos{
+    color: rgba(226, 232, 240, 0.8);
+    line-height: 1.5rem;/*altura da linha*/
+    margin-bottom: 10px;
+}
+
+.caixa-textos-projetos{
+    padding: 1.5rem;
+}
+
+.descricao-projetos{
+    margin-bottom: 5px;
+}
+
+.contato-titulo{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.contato-caixa {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--vidro);
+    padding: 2rem;
+    max-width: 800px;
+    /* Centraliza e cria um espaço grande (150px) entre o final da div e o fim da página */
+    margin: 0 auto 150px auto; 
+    text-align: center;
+}
+
+/* Garante que os links de contato fiquem um ao lado do outro com ícone sobre o texto */
+.contato-caixa .logo a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    gap: 8px;
+    transition: transform 0.3s ease;
+}
+
+.contato-caixa .logo a:hover {
+    transform: translateY(-5px); /* Efeito de levante ao passar o mouse */
+}
+
+/* --- ANIMAÇÃO DA FOTO --- */
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --- RESPONSIVIDADE (Ajustes para celular) --- */
+
+@media (max-width: 768px) {
+    .menu {
+        gap: 1.5rem; /* diminui espaço do menu no tablet/celular */
+    }
+
+    h1 {
+        font-size: 2.5rem; /* diminui o nome para não ocupar a tela toda */
+    }
+
+    .foto-perfil {
+        width: 280px;
+        height: 280px;
+    }
+
+    .sub-titulo-principal {
+        font-size: 1.2rem;
+    }
+
+    .sobre-titulo {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-link {
+        font-size: 0.9rem; /* links menores para caberem em uma linha só */
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .foto-perfil {
+        width: 200px;
+        height: 200px;
+    }
+
+    .logo i {
+        font-size: 35px; /* diminui os ícones de tecnologias no celular */
+    }
+}
