@@ -88,10 +88,10 @@
         </div> -->
 
         <div class="projetos-card">
-          <img
-            src="./img/foto-afrodite.png"
-            alt="Imagem projeto Afrodite"
-            class="projetos-img"
+          <img 
+            src="img/foto-afrodite.png" 
+            alt="Imagem projeto Afrodite" 
+            class="projetos-img project-img"
           />
           <div class="caixa-textos-projetos">
             <h3 class="titulo-projetos">Afrodite</h3>
@@ -101,15 +101,29 @@
         </div>
 
         <div class="projetos-card">
-          <img
-            src="./img/foto-conex.png"
-            alt="Imagem projeto CONEX"
-            class="projetos-img"
-          />
+          <img src="img/foto-conex.png" alt="Imagem projeto CONEX" class="projetos-img project-img">
           <div class="caixa-textos-projetos">
             <h3 class="titulo-projetos">CONEX</h3>
             <p class="descricao-projetos">Marketplace de serviços domésticos e condominiais, com o objetivo de conectar prestadores de serviço aos seus clientes. O aplicativo oferece dashboard de visibilidade para os profissionais, perfis com informações, imagens e avaliações de serviços anteriores, além de um sistema de ranking com base nas melhores avaliações. <br>
             Foi desenvolvido utilizando Flutter no frontend, PHP no backend e MySQL para o banco de dados, com integração via API para comunicação entre aplicativo e servidor.</p>
+          </div>
+        </div>
+
+        <div class="projetos-card">
+          <img
+            src="./img/foto-agenda.png"
+            alt="Imagem projeto Agenda"
+            class="projetos-img project-img"
+          />
+          <div class="caixa-textos-projetos">
+            <h3 class="titulo-projetos">Agenda de Contatos</h3>
+            <p class="descricao-projetos"> 
+            Aplicação web em PHP com PDO e MySQL para gerenciamento de contatos, com CRUD completo (criar, listar, visualizar, editar e excluir). Interface responsiva construída com Bootstrap 5, Font Awesome e CSS customizado com identidade visual própria (paleta em tons de roxo, cards com sombra, tipografia Inter e microinterações de hover/foco), priorizando usabilidade e boa experiência tanto em desktop quanto em mobile.
+            </p>
+            <a href="https://apr2.com.br/mavih/agenda/index.php" target="_blank" class="menu-link">
+            <!-- <i class="devicon-linkedin-plain"></i> -->
+            <p>Clique e acesse a agenda!</p>
+          </a>
           </div>
         </div>
       </div>
@@ -134,5 +148,36 @@
         </div>
       </div>
     </section>
+    <div class="lightbox-overlay" id="lightbox">
+      <span class="lightbox-close" id="lightbox-close">&times;</span>
+      <img src="" alt="" id="lightbox-img">
+    </div>
   </body>
 </html>
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.project-img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
